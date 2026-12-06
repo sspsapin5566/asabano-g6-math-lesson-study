@@ -1,0 +1,159 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>算數畢業旅行：看見形狀的移動</title><style>
+:root{--bg:#E8F0E3;--pine:#23412D;--slate:#4B504B;--line:#C9D8C4;--accent:#6E8F5E;--card:#fff;--btn:#23412D;--btntext:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C221E;--pine:#E4ECE0;--slate:#D7DCD5;--line:#3A443D;--accent:#9CBF8A;--card:#26302A;--btn:#9CBF8A;--btntext:#1C221E}}
+:root[data-theme="dark"]{--bg:#1C221E;--pine:#E4ECE0;--slate:#D7DCD5;--line:#3A443D;--accent:#9CBF8A;--card:#26302A;--btn:#9CBF8A;--btntext:#1C221E}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--slate);font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;line-height:1.6;display:flex;flex-direction:column}
+.stage{position:relative;flex:1;min-height:0}
+.slide{position:absolute;inset:0;padding:clamp(12px,2.2vw,28px) clamp(16px,3vw,40px) 8px;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .35s ease,transform .35s ease,visibility 0s .35s;overflow:auto}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease,transform .35s ease}
+.slide.back{transform:translateX(-24px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(35,65,45,.10)}
+.title{display:flex;align-items:baseline;gap:12px;padding:clamp(10px,1.4vw,16px) 24px;margin-bottom:clamp(10px,1.6vw,18px);
+  background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 14px rgba(35,65,45,.10)}
+.title h2{margin:0;color:var(--pine);font-size:clamp(22px,2.8vw,40px)}.tag{white-space:nowrap;color:var(--accent);font-size:clamp(13px,1.2vw,18px)}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:43fr 57fr;gap:clamp(12px,1.8vw,22px)}
+.text{padding:clamp(14px,2vw,28px);display:flex;align-items:center;overflow:auto}
+.text ul{margin:0;padding-left:1.1em}.text li{font-size:clamp(17px,1.9vw,28px);margin:.45em 0}.text li::marker{color:var(--accent)}
+.right{display:flex;flex-direction:column;min-height:0}
+figure{margin:0;border:4px solid var(--card);border-radius:10px;overflow:hidden;box-shadow:0 4px 14px rgba(35,65,45,.15)}
+figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.cap{margin:clamp(10px,1.4vw,16px) 0 0;padding:12px 18px;font-size:clamp(14px,1.25vw,18px);flex:1;display:flex;align-items:center}
+.bar{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 16px 14px;flex-wrap:wrap}
+.bar button{font:inherit;font-size:16px;border:0;border-radius:999px;padding:10px 20px;background:var(--btn);color:var(--btntext);cursor:pointer;min-width:120px}
+.bar button:disabled{opacity:.35;cursor:default}
+.bar button.ghost{background:transparent;color:var(--pine);border:1px solid var(--line);min-width:0;padding:10px 14px}
+.count{font-variant-numeric:tabular-nums;color:var(--pine);font-weight:700;min-width:64px;text-align:center}
+.vlink{font-size:16px;color:var(--pine);border:1px solid var(--line);border-radius:999px;padding:9px 16px;text-decoration:none}
+.bar select{font:inherit;font-size:14px;max-width:240px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--slate)}
+.progress{height:4px;background:var(--line)}.progress i{display:block;height:100%;background:var(--accent);transition:width .35s ease}
+@media (max-width:820px){.grid{grid-template-columns:1fr;flex:none}.cap{flex:none}.bar select{display:none}.bar button{min-width:0;padding:10px 16px}}
+@media (prefers-reduced-motion:reduce){.slide,.slide.on,.progress i{transition:none}}
+</style></head><body>
+<div class="progress"><i id="prog"></i></div>
+<main class="stage" id="stage"><section class="slide on" data-i="0" aria-hidden="false">
+<header class="title"><h2>算數畢業旅行：看見形狀的移動</h2><span class="tag">課例研究</span></header>
+<div class="grid"><div class="card text"><ul><li>六年級數學公開課</li><li>學習共同體課例研究</li><li>六年三班｜石川老師</li><li>淺羽野小學｜2026.02.27</li></ul></div>
+<div class="right"><figure><img src="images/slide_1.jpg" alt="算數畢業旅行：看見形狀的移動"></figure>
+<p class="card cap">小組成員低頭在學習單上畫輔助線，尋找可以移動的形狀。</p></div></div></section><section class="slide" data-i="1" aria-hidden="true">
+<header class="title"><h2>一所推動學共兩年的學校</h2><span class="tag">課例背景</span></header>
+<div class="grid"><div class="card text"><ul><li>淺羽野小學位於埼玉縣坂戶市，導入學習共同體約兩年。</li><li>坂戶市十七所學校全面推動，教育長給框架、尊重各校自主。</li><li>這天是國際研討會的公開日，各國學者與教師齊聚體育館觀課。</li></ul></div>
+<div class="right"><figure><img src="images/slide_2.jpg" alt="一所推動學共兩年的學校"></figure>
+<p class="card cap">說課訪談：教育長認為學共的魅力在於珍惜每一個孩子，也重視教師的專業。</p></div></div></section><section class="slide" data-i="2" aria-hidden="true">
+<header class="title"><h2>校長：先看見孩子與老師的好</h2><span class="tag">說課</span></header>
+<div class="grid"><div class="card text"><ul><li>佐藤學教授訪談教育長與校長，談改革如何站穩。</li><li>前一年有學年班級經營困難，老師承受很大壓力。</li><li>校長常入班，把孩子與老師的優點告訴導師。</li><li>老師看孩子的眼光改變，學年也跟著改變。</li></ul></div>
+<div class="right"><figure><img src="images/slide_3.jpg" alt="校長：先看見孩子與老師的好"></figure>
+<p class="card cap">說課訪談 12:42　校長：把孩子美好的一面告訴導師，並一直說「不管發生什麼都沒關係」。</p></div></div></section><section class="slide" data-i="3" aria-hidden="true">
+<header class="title"><h2>從「教與被教」到「支持與被支持」</h2><span class="tag">課例背景</span></header>
+<div class="grid"><div class="card text"><ul><li>老師發現，孩子在課堂上無法做真實的自己。</li><li>數學課「會／不會」的評價，讓孩子不敢嘗試。</li><li>主題：透過配對與小組，讓班級有安心與平等感。</li><li>期望孩子「一邊被支持一邊學習」。</li></ul></div>
+<div class="right"><figure><img src="images/slide_4.jpg" alt="從「教與被教」到「支持與被支持」"></figure>
+<p class="card cap">教案觀察觀點：誰先開口、如何連結、對停下來的同伴怎麼回應、如何分享困惑。</p></div></div></section><section class="slide" data-i="4" aria-hidden="true">
+<header class="title"><h2>共有課題與跳躍課題</h2><span class="tag">課例背景</span></header>
+<div class="grid"><div class="card text"><ul><li>單元「算數畢業旅行」整合小學所學，銜接國中。</li><li>共有課題：切割、移動、輔助線，化成熟悉圖形。</li><li>跳躍課題：大圓與四個小圓組成的陰影總和。</li><li>目標是學會「怎麼看」，才能找出答案。</li></ul></div>
+<div class="right"><figure><img src="images/slide_5.jpg" alt="共有課題與跳躍課題"></figure>
+<p class="card cap">教學流程：共有課題 → 全班聆聽 → 跳躍課題 → 全班聆聽 → 回顧。</p></div></div></section><section class="slide" data-i="5" aria-hidden="true">
+<header class="title"><h2>觀課焦點：卡住時誰來接住</h2><span class="tag">觀課</span></header>
+<div class="grid"><div class="card text"><ul><li>課堂在體育館進行，六個四人小組被大批觀課者圍繞。</li><li>觀課者依教案的觀點，追蹤小組裡誰開口、誰停了下來。</li><li>我們聚焦兩件事：孩子如何「看見」形狀，卡住時誰來支持。</li></ul></div>
+<div class="right"><figure><img src="images/slide_6.jpg" alt="觀課焦點：卡住時誰來接住"></figure>
+<p class="card cap">教案：觀察解題時的連結方式——眼神、身體距離、低聲自語。</p></div></div></section><section class="slide" data-i="6" aria-hidden="true">
+<header class="title"><h2>事實一：半圓移過去，成了四分之一圓</h2><span class="tag">學習事實｜描述</span></header>
+<div class="grid"><div class="card text"><ul><li>共有課題一開始，學生提出把左邊半圓移到沒上色的地方。</li><li>這是等積移動的萌芽：形狀改變了，面積卻沒有改變。</li><li>老師沒有自己解釋，而是轉問同伴：剛才說的有傳達到嗎？</li></ul></div>
+<div class="right"><figure><img src="images/slide_7.jpg" alt="事實一：半圓移過去，成了四分之一圓"></figure>
+<p class="card cap">04:44　學生：「把左邊的半圓放到沒塗顏色的地方，就變成圓的四分之一。」</p></div></div></section><section class="slide" data-i="7" aria-hidden="true">
+<header class="title"><h2>事實二：「後面那裡微妙地空著」</h2><span class="tag">學習事實｜描述</span></header>
+<div class="grid"><div class="card text"><ul><li>第二題有學生覺得移動後總留下一塊縫隙，很難整理。</li><li>老師把這份困惑交給全班：「這個部分大家怎麼處理？」</li><li>一個人的卡點，變成全班共同要看的地方。</li></ul></div>
+<div class="right"><figure><img src="images/slide_8.jpg" alt="事實二：「後面那裡微妙地空著」"></figure>
+<p class="card cap">14:51　學生：「後面那裡微妙地空著……」　15:05　老師：「這個部分大家怎麼處理？」</p></div></div></section><section class="slide" data-i="8" aria-hidden="true">
+<header class="title"><h2>事實三：「三角形的公式不知道」</h2><span class="tag">學習事實｜描述</span></header>
+<div class="grid"><div class="card text"><ul><li>回到小組後，有學生坦白說出自己不記得三角形公式。</li><li>同組立刻停下來一起確認，這個基礎卡點沒有被跳過。</li><li>講評者指出：隨時能問身邊的人，正是配對與小組的價值。</li></ul></div>
+<div class="right"><figure><img src="images/slide_9.jpg" alt="事實三：「三角形的公式不知道」"></figure>
+<p class="card cap">21:54　學生：「三角形的公式不知道。」</p></div></div></section><section class="slide" data-i="9" aria-hidden="true">
+<header class="title"><h2>事實四：「中間能拼，邊上的難求」</h2><span class="tag">學習事實｜描述</span></header>
+<div class="grid"><div class="card text"><ul><li>跳躍課題發下後，老師先請幾位學生說說看到了什麼。</li><li>孩子用「花」「怪形狀」等自己的語言為圖形命名。</li><li>有學生分析：中間可以組合，但外緣黑色部分很難求。</li></ul></div>
+<div class="right"><figure><img src="images/slide_10.jpg" alt="事實四：「中間能拼，邊上的難求」"></figure>
+<p class="card cap">27:25　學生：「中間圓圓的可以組合，但邊上那些黑色的，形狀上很難求。」</p></div></div></section><section class="slide" data-i="10" aria-hidden="true">
+<header class="title"><h2>事實五：先試試大圓減小圓</h2><span class="tag">學習事實｜描述</span></header>
+<div class="grid"><div class="card text"><ul><li>有學生提出策略：先求大圓，再減去四個小圓與重疊部分。</li><li>這個想法還沒處理好重疊，卻讓全班看見一條可走的路。</li><li>不完整的想法被說出來，成為小組再思考的材料。</li></ul></div>
+<div class="right"><figure><img src="images/slide_11.jpg" alt="事實五：先試試大圓減小圓"></figure>
+<p class="card cap">29:10　學生：「大圓面積減小圓面積，再減掉黑色的部分，答案應該就出來了吧。」</p></div></div></section><section class="slide" data-i="11" aria-hidden="true">
+<header class="title"><h2>事實六：「不知道」被全班聽見</h2><span class="tag">學習事實｜描述</span></header>
+<div class="grid"><div class="card text"><ul><li>有學生在全班面前說：圓裡那個怪形狀很難去掉，不知道。</li><li>老師請大家回應她，再把她的困惑交回小組討論。</li><li>有組沒聽清楚，老師請她再說一次，困惑被完整地聽見。</li></ul></div>
+<div class="right"><figure><img src="images/slide_12.jpg" alt="事實六：「不知道」被全班聽見"></figure>
+<p class="card cap">40:02　學生：「圓裡那個奇怪的形狀很麻煩又很難去掉，要怎麼求呢？不知道。」</p></div></div></section><section class="slide" data-i="12" aria-hidden="true">
+<header class="title"><h2>事實七：把橄欖球切開補進去</h2><span class="tag">學習事實｜描述</span></header>
+<div class="grid"><div class="card text"><ul><li>下課前，一組學生到電子白板前說明他們的做法。</li><li>他們把礙事的「橄欖球形」切開，一塊塊補進空處。</li><li>移動之後出現正方形，跳躍課題的關鍵被看見了。</li><li>但正方形邊長怎麼求，多數小組在課堂內還沒走到。</li></ul></div>
+<div class="right"><figure><img src="images/slide_13.jpg" alt="事實七：把橄欖球切開補進去"></figure>
+<p class="card cap">45:05　學生：「我們這組是因為橄欖球那樣的形狀很礙事，所以把這裡切開……」</p></div></div></section><section class="slide" data-i="13" aria-hidden="true">
+<header class="title"><h2>詮釋一：一邊被支持，一邊學習</h2><span class="tag">詮釋</span></header>
+<div class="grid"><div class="card text"><ul><li>講評者追蹤第五組：一位學生在同伴回應下積極推進。</li><li>他不是被教，而是被支持著，同時自己在思考。</li><li>到了跳躍課題角色翻轉，換他說出「好難，誰來救我」。</li><li>支持關係不是固定的，它會隨著課題而流動。</li></ul></div>
+<div class="right"><figure><img src="images/slide_14.jpg" alt="詮釋一：一邊被支持，一邊學習"></figure>
+<p class="card cap">議課講評 13:57　學生：「好難，我舉手投降了，誰來救救我。」</p></div></div></section><section class="slide" data-i="14" aria-hidden="true">
+<header class="title"><h2>詮釋二：說「我很笨」的孩子跳上去了</h2><span class="tag">詮釋</span></header>
+<div class="grid"><div class="card text"><ul><li>另一位學生在共有課題時低聲說「我頭腦不好」而停滯。</li><li>跳躍課題她執著於「番薯形」，畫中線後移動拼合。</li><li>她拼出正方形，雖沒求出邊長，仍帶著好表情下課。</li><li>跳躍課題給了停滯的孩子一個重新出發的入口。</li></ul></div>
+<div class="right"><figure><img src="images/slide_15.jpg" alt="詮釋二：說「我很笨」的孩子跳上去了"></figure>
+<p class="card cap">佐藤學教授 21:37：她曾說「數學是給聰明孩子的，我很笨，數學不適合我」。</p></div></div></section><section class="slide" data-i="15" aria-hidden="true">
+<header class="title"><h2>詮釋三：不是教數學，是做數學</h2><span class="tag">詮釋</span></header>
+<div class="grid"><div class="card text"><ul><li>佐藤學教授指出：數學探究從圖形的規律辨識開始。</li><li>孩子用「四葉草」「橄欖球」「番薯」為形狀命名。</li><li>森田教授說，看得見與看不見之間，正是數學的樂趣。</li><li>說明的人與追問的人，一起把推理磨得更有邏輯。</li></ul></div>
+<div class="right"><figure><img src="images/slide_16.jpg" alt="詮釋三：不是教數學，是做數學"></figure>
+<p class="card cap">佐藤學教授：真正的學習不是教數學（teaching maths），而是做數學（doing maths）。</p></div></div></section><section class="slide" data-i="16" aria-hidden="true">
+<header class="title"><h2>詮釋四：能說「不知道」的安全感</h2><span class="tag">詮釋</span></header>
+<div class="grid"><div class="card text"><ul><li>新加坡學者驚訝於孩子敢在眾人面前說「我不知道」。</li><li>Peter Dudley 看見孩子長時間有成效地掙扎與冒險。</li><li>台灣學者描述：看見新做法的瞬間，全組安靜了下來。</li><li>這正呼應石川老師所追求的安心感與平等感。</li></ul></div>
+<div class="right"><figure><img src="images/slide_17.jpg" alt="詮釋四：能說「不知道」的安全感"></figure>
+<p class="card cap">議課講評：孩子能在老師與眾多參觀者面前說「不知道」，代表他們感到安全。</p></div></div></section><section class="slide" data-i="17" aria-hidden="true">
+<header class="title"><h2>反思一：課題設計要照顧心情</h2><span class="tag">反思</span></header>
+<div class="grid"><div class="card text"><ul><li>三道共有課題都在「變形找出熟悉圖形」。</li><li>老師前一天換入第一題，引導孩子從算式轉向觀看。</li><li>沮喪的孩子若沒有第一題，可能早已放棄。</li><li>設計課題，也要看見孩子想一起解的心情。</li></ul></div>
+<div class="right"><figure><img src="images/slide_18.jpg" alt="反思一：課題設計要照顧心情"></figure>
+<p class="card cap">議課 35:48　森田教授：要珍惜孩子「想解出來、想一起做」的心情來設計課題。</p></div></div></section><section class="slide" data-i="18" aria-hidden="true">
+<header class="title"><h2>反思二：授課者的「不甘心」</h2><span class="tag">反思</span></header>
+<div class="grid"><div class="card text"><ul><li>石川老師自評：跳躍課題想法多元，產生約十分鐘落差。</li><li>她希望在跳躍前，多接住孩子的提問與發現。</li><li>原本的終點是求出正方形邊長，多數小組未抵達。</li><li>下一節課如何接續，是共同的挑戰。</li></ul></div>
+<div class="right"><figure><img src="images/slide_19.jpg" alt="反思二：授課者的「不甘心」"></figure>
+<p class="card cap">議課：新加坡學者提醒，課末總想讓每個人都懂，但下一節怎麼開始才是挑戰。</p></div></div></section><section class="slide" data-i="19" aria-hidden="true">
+<header class="title"><h2>結語：看見，然後一起看見</h2><span class="tag">結語</span></header>
+<div class="grid"><div class="card text"><ul><li>這堂課的核心是「怎麼看」：移動形狀，讓未知變成已知。</li><li>看見的人與還沒看見的人，在小組裡彼此支持、互相追問。</li><li>當說「我很笨」的孩子也能跳上去，數學就屬於每一個人。</li></ul></div>
+<div class="right"><figure><img src="images/slide_20.jpg" alt="結語：看見，然後一起看見"></figure>
+<p class="card cap">泰國教師：孩子在安靜與低語中深度學習，眼睛閃閃發亮。</p></div></div></section></main>
+<nav class="bar" aria-label="翻頁">
+<button id="prev" aria-label="上一頁">‹ 上一頁</button>
+<span class="count" id="count" aria-live="polite"></span>
+<button id="next" aria-label="下一頁">下一頁 ›</button>
+<select id="jump" aria-label="跳到指定頁"><option value="0">1. 算數畢業旅行：看見形狀的移動</option><option value="1">2. 一所推動學共兩年的學校</option><option value="2">3. 校長：先看見孩子與老師的好</option><option value="3">4. 從「教與被教」到「支持與被支持」</option><option value="4">5. 共有課題與跳躍課題</option><option value="5">6. 觀課焦點：卡住時誰來接住</option><option value="6">7. 事實一：半圓移過去，成了四分之一圓</option><option value="7">8. 事實二：「後面那裡微妙地空著」</option><option value="8">9. 事實三：「三角形的公式不知道」</option><option value="9">10. 事實四：「中間能拼，邊上的難求」</option><option value="10">11. 事實五：先試試大圓減小圓</option><option value="11">12. 事實六：「不知道」被全班聽見</option><option value="12">13. 事實七：把橄欖球切開補進去</option><option value="13">14. 詮釋一：一邊被支持，一邊學習</option><option value="14">15. 詮釋二：說「我很笨」的孩子跳上去了</option><option value="15">16. 詮釋三：不是教數學，是做數學</option><option value="16">17. 詮釋四：能說「不知道」的安全感</option><option value="17">18. 反思一：課題設計要照顧心情</option><option value="18">19. 反思二：授課者的「不甘心」</option><option value="19">20. 結語：看見，然後一起看見</option></select>
+<button class="ghost" id="fs" aria-label="全螢幕">全螢幕</button>
+<a class="vlink" href="videos.html">▶ 精彩片段</a>
+</nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')], N=slides.length;
+const $=id=>document.getElementById(id);
+let cur=0;
+function show(i,fromHash){
+  i=Math.max(0,Math.min(N-1,i)); if(i===cur&&slides[i].classList.contains('on'))return render();
+  const back=i<cur;
+  slides.forEach((s,k)=>{const on=k===i;s.classList.toggle('on',on);s.classList.toggle('back',!on&&back);s.setAttribute('aria-hidden',on?'false':'true');});
+  cur=i; slides[i].scrollTop=0; render();
+  if(!fromHash) history.replaceState(null,'','#'+(i+1));
+}
+function render(){
+  $('count').textContent=(cur+1)+' / '+N; $('prev').disabled=cur===0; $('next').disabled=cur===N-1;
+  $('jump').value=cur; $('prog').style.width=((cur+1)/N*100)+'%';
+}
+$('prev').onclick=()=>show(cur-1); $('next').onclick=()=>show(cur+1);
+$('jump').onchange=e=>show(+e.target.value);
+$('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}catch(e){}};
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT')return;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(cur+1);}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(cur-1);}
+  else if(e.key==='Home')show(0); else if(e.key==='End')show(N-1);
+});
+let x0=null,y0=null;
+$('stage').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+$('stage').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(cur+(dx<0?1:-1));x0=null;},{passive:true});
+function fromHash(){const n=parseInt(location.hash.slice(1),10);show(Number.isFinite(n)?n-1:0,true);}
+window.addEventListener('hashchange',fromHash);
+cur=-1; fromHash();
+</script>
+</body></html>
